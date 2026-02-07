@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ✅ Agency Font (Local) */
+@font-face {
+  font-family: "AgencyFB";
+  src: url("/fonts/AgencyFB-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Default to dark mode colors immediately */
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+/* 1. Custom Scrollbar (Sleek Dark Grey) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121212; /* Dark background */
+}
+::-webkit-scrollbar-thumb {
+  background: #333333; /* Dark Grey thumb */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF8A00; /* Turns Orange on hover */
+}
+
+/* 2. Global Body Styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+
+  /* ✅ Force AgencyFB globally */
+  font-family: "AgencyFB", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ✅ Utility font class (for headings/subtitles) */
+.font-agency {
+  font-family: "AgencyFB", sans-serif;
+}
+
+/* 3. UTILITIES LAYER */
+@layer utilities {
+  /* UPDATED: THE "JERSEY" TEXT EFFECT
+     Matches your screenshot exactly (Crisp black outline on white text) */
+  .text-outline {
+    color: white; /* Ensure text is white */
+    -webkit-text-stroke: 2px black; /* The specific black edge */
+    text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5); /* Drop shadow behind the outline */
+    paint-order: stroke fill; /* Ensures the stroke doesn't eat into the text */
+  }
+
+  /* GLASSMORPHISM NAVBAR
+     (Transparent blur effect) */
+  .nav-glass {
+    background: rgba(0, 0, 0, 0.2); /* Low opacity black */
+    backdrop-filter: blur(10px); /* Blur the video behind it */
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Faint border */
+  }
+
+  /* TEXT GLOW (Optional utility for extra pop) */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+}
